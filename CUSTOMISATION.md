@@ -104,7 +104,7 @@ Het basisimage draait als gebruiker `ckan`; de `Dockerfile` installeert daarom a
   `CKAN__SITE_LOGO`, `CKAN__SITE_TITLE` en `CKAN__SITE_DESCRIPTION` in `ckan.env`.
 - **Tekst wijzigen of toevoegen:** in templates altijd `{{ _('English text') }}`
   gebruiken, de Nederlandse vertaling in het `.po`-bestand zetten, dan
-  `scripts/compile-translations.sh` draaien en CKAN herstarten. `.po` en `.mo` allebei
+  `scripts/compile-translations.sh` draaien (werkt met dev, productie of niets draaiend) en CKAN herstarten of, in productie, opnieuw bouwen. `.po` en `.mo` allebei
   committen.
 - **Veld toevoegen aan een formulier:** in `schemas/dataset.yaml` of
   `schemas/data_product.yaml`, met labels als `{nl: ..., en: ...}`.

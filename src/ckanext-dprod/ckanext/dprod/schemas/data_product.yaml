@@ -41,7 +41,7 @@ dataset_fields:
 # --- Ownership & governance ----------------------------------------------
 
 - field_name: owner_org
-  label: {nl: Organisatie, en: Organization}
+  label: {nl: Domein, en: Domain}
   preset: dataset_organization
 
 - field_name: data_product_owner
@@ -54,7 +54,7 @@ dataset_fields:
     en: Person or role accountable for this data product (dprod:dataProductOwner). A URI is preferred.
 
 - field_name: domain
-  label: {nl: Domein, en: Domain}
+  label: {nl: Domein-URI, en: Domain URI}
   form_placeholder: https://example.org/domain/customer
   help_text:
     nl: Bedrijfsdomein waartoe dit dataproduct behoort (dprod:domain). Bij voorkeur een URI.

@@ -1,0 +1,7 @@
+{#- Same as ckanext-scheming's link.html, but safe for empty values: core fields
+    such as `url` are null (not "") on datasets created via the API, and
+    h.link_to(None) raises "None not a tag or string" (HTTP 500). -#}
+{%- set value = data[field.field_name] -%}
+{%- if value -%}
+{{ h.link_to(value, value, rel=field.display_property ~ 'noopener noreferrer', target='_blank') }}
+{%- endif -%}

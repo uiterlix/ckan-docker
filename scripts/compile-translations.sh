@@ -1,29 +1,28 @@
 #!/bin/bash
 # Compile ckanext-dprod's .po translation files into .mo files.
 # Run after editing a .po file; commit both the .po and the .mo.
-# Uses the running dev container (it has polib); the container can't write
-# to the ./src mount, so the .mo is built in /tmp and copied back.
+# Uses a throwaway container of the CKAN base image (it has polib), so it works
+# whether the dev or the production stack is running (or neither).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-COMPOSE="docker compose -f docker-compose.dev.yml"
+IMAGE=ckan/ckan-base:2.11
 I18N=src/ckanext-dprod/ckanext/dprod/i18n
 
 for po in "$I18N"/*/LC_MESSAGES/*.po; do
-    lang_dir=$(dirname "$po")
-    name=$(basename "$po" .po)
-    in_container="/srv/app/src_extensions/${po#src/}"
-    tmp="/tmp/${name}-$$.mo"
-    $COMPOSE exec -T ckan-dev python3 -c "
+    mo="${po%.po}.mo"
+    docker run --rm -i --entrypoint python3 "$IMAGE" -c "
 import polib, sys
-po = polib.pofile(sys.argv[1])
+po = polib.pofile(sys.stdin.read())
 untranslated = [e.msgid for e in po.untranslated_entries()]
 if untranslated:
-    print('Untranslated:', *untranslated, sep='\n  ')
-po.save_as_mofile(sys.argv[2])
-print('%s: %d entries, %d%% translated' % (sys.argv[1].split('/i18n/')[1], len(po), po.percent_translated()))
-" "$in_container" "$tmp"
-    $COMPOSE cp "ckan-dev:$tmp" "$lang_dir/$name.mo"
-    $COMPOSE exec -T -u root ckan-dev rm -f "$tmp"
+    print('Untranslated:', *untranslated, sep='\n  ', file=sys.stderr)
+po.save_as_mofile('/tmp/out.mo')
+print('%s: %d entries, %d%% translated' % (sys.argv[1], len(po), po.percent_translated()), file=sys.stderr)
+sys.stdout.buffer.write(open('/tmp/out.mo', 'rb').read())
+" "${po#$I18N/}" < "$po" > "$mo.tmp"
+    mv "$mo.tmp" "$mo"
 done
-echo "Done. Restart CKAN to load: $COMPOSE restart ckan-dev"
+echo "Done. Load the new texts:"
+echo "  dev:        bin/compose restart ckan-dev"
+echo "  production: docker compose -f docker-compose.yml build ckan && docker compose -f docker-compose.yml up -d ckan"

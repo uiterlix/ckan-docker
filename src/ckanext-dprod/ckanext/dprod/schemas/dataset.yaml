@@ -45,7 +45,7 @@ dataset_fields:
   help_text: {nl: Een beschrijving van de dataset in vrije tekst (dct:description)., en: A free-text account of the dataset (dct:description).}
 
 - field_name: owner_org
-  label: {nl: Domein (organisatie), en: Domain (organization)}
+  label: {nl: Domein, en: Domain}
   preset: dataset_organization
   help_text:
     nl: Het domein dat de dataset beheert. Wordt als uitgever gebruikt als er geen uitgever is ingevuld.
@@ -439,7 +439,7 @@ resource_fields:
   label: {nl: Bestandsgrootte (bytes), en: Byte size}
   validators: ignore_missing int_validator
   form_snippet: number.html
-  display_snippet: file_size.html
+  display_snippet: dprod_file_size.html
 
 - field_name: rights
   label: {nl: Rechten, en: Rights}

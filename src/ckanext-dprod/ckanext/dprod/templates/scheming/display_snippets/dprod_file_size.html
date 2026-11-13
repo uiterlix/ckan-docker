@@ -1,0 +1,7 @@
+{#- Like ckanext-dcat's file_size.html, but safe for empty values: the core
+    resource field `size` is null when not filled in, and localised_filesize(None)
+    raises a TypeError (HTTP 500). Own name, because dcat's template wins over ours. -#}
+{%- set value = data[field.field_name] -%}
+{%- if value or value == 0 -%}
+{{ h.localised_filesize(value) }}
+{%- endif -%}

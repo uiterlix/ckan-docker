@@ -35,8 +35,12 @@ msgstr "Dataproducten"
 msgid "Domains"
 msgstr "Domeinen"
 
-msgid "Each domain owns and publishes its own data products and datasets. Start from a domain, or search everything."
-msgstr "Elk domein beheert en publiceert zijn eigen dataproducten en datasets. Begin bij een domein, of doorzoek alles."
+msgid ""
+"Each domain owns and publishes its own data products and datasets. Start "
+"from a domain, or search everything."
+msgstr ""
+"Elk domein beheert en publiceert zijn eigen dataproducten en datasets. Begin"
+" bij een domein, of doorzoek alles."
 
 msgid "Edit data product"
 msgstr "Dataproduct bewerken"
@@ -127,8 +131,14 @@ msgstr "Geen dataproducten gevonden voor \"{query}\""
 msgid "What are data products?"
 msgstr "Wat zijn dataproducten?"
 
-msgid "A data product bundles datasets for a specific purpose and audience. It describes who owns it, which datasets go in and come out, and how consumers can access it. The data itself stays in the datasets."
-msgstr "Een dataproduct bundelt datasets voor een bepaald doel en publiek. Het beschrijft wie de eigenaar is, welke datasets erin gaan en eruit komen, en hoe afnemers er toegang toe krijgen. De data zelf blijft in de datasets."
+msgid ""
+"A data product bundles datasets for a specific purpose and audience. It "
+"describes who owns it, which datasets go in and come out, and how consumers "
+"can access it. The data itself stays in the datasets."
+msgstr ""
+"Een dataproduct bundelt datasets voor een bepaald doel en publiek. Het "
+"beschrijft wie de eigenaar is, welke datasets erin gaan en eruit komen, en "
+"hoe afnemers er toegang toe krijgen. De data zelf blijft in de datasets."
 
 # Portal layout: header, footer, home page and /zoeken
 msgid "Everything"
@@ -165,7 +175,8 @@ msgid "All {n} domains →"
 msgstr "Alle {n} domeinen →"
 
 msgid "Nothing found. Try other or fewer search terms, or browse by domain."
-msgstr "Niets gevonden. Probeer andere of minder zoektermen, of zoek per domein."
+msgstr ""
+"Niets gevonden. Probeer andere of minder zoektermen, of zoek per domein."
 
 msgid "Browse domains"
 msgstr "Bekijk domeinen"
@@ -215,8 +226,12 @@ msgstr "Recent bijgewerkt"
 msgid "Show everything →"
 msgstr "Toon alles →"
 
-msgid "This catalogue lists the datasets and data products of our domains: what data exists, who owns it and how it can be used."
-msgstr "Deze catalogus toont de datasets en dataproducten van onze domeinen: welke data er is, wie de eigenaar is en hoe de data gebruikt kan worden."
+msgid ""
+"This catalogue lists the datasets and data products of our domains: what "
+"data exists, who owns it and how it can be used."
+msgstr ""
+"Deze catalogus toont de datasets en dataproducten van onze domeinen: welke "
+"data er is, wie de eigenaar is en hoe de data gebruikt kan worden."
 
 msgid "More about this catalogue"
 msgstr "Meer over deze catalogus"
@@ -257,7 +272,8 @@ msgid_plural "{n} datasets"
 msgstr[0] "{n} dataset"
 msgstr[1] "{n} datasets"
 
-# DCAT-AP: CKAN "resources" are called distributions (overrides CKAN core Dutch)
+# DCAT-AP: CKAN "resources" are called distributions (overrides CKAN core
+# Dutch)
 msgid "Add data"
 msgstr "Distributie toevoegen"
 
@@ -277,7 +293,9 @@ msgid "New resource"
 msgstr "Nieuwe distributie"
 
 msgid "A resource can be any file or link to a file containing useful data."
-msgstr "Een distributie is een vorm waarin de data beschikbaar is: een bestand, een download of een API."
+msgstr ""
+"Een distributie is een vorm waarin de data beschikbaar is: een bestand, een "
+"download of een API."
 
 msgid "Are you sure you want to delete resource - {name}?"
 msgstr "Distributie {name} echt verwijderen?"
@@ -337,8 +355,11 @@ msgid "{actor} updated the resource {resource} in the dataset {dataset}"
 msgstr "{actor} heeft distributie {resource} in dataset {dataset} bijgewerkt"
 
 # DCAT-AP-NL validation
-msgid "Missing value: a contact point needs at least a name or an e-mail address"
-msgstr "Ontbrekende waarde: een contactpunt heeft minimaal een naam of e-mailadres nodig"
+msgid ""
+"Missing value: a contact point needs at least a name or an e-mail address"
+msgstr ""
+"Ontbrekende waarde: een contactpunt heeft minimaal een naam of e-mailadres "
+"nodig"
 
 # Domain (organization) page: mixed results
 msgid "Search this domain..."
@@ -362,3 +383,283 @@ msgstr "Geen resultaten gevonden voor \"{query}\""
 
 msgid "Contents"
 msgstr "Inhoud"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "organization"
+msgstr "domein"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Organization"
+msgstr "Domein"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Organizations"
+msgstr "Domeinen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "An organization must be provided"
+msgstr "Er moet een domein worden opgegeven"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "You cannot move this dataset to another organization"
+msgstr "Je kunt deze dataset niet naar een ander domein verplaatsen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Organization does not exist"
+msgstr "Domein bestaat niet"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "You cannot add a dataset to this organization"
+msgstr "Je kunt geen dataset aan dit domein toevoegen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Datasets with no organization can't be private."
+msgstr "Datasets zonder domein kunnen niet besloten zijn."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Trying to create an organization as a group"
+msgstr "Je probeert een domein als groep aan te maken"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Organization not found"
+msgstr "Domein niet gevonden"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Organization cannot be deleted while it still has datasets"
+msgstr "Een domein kan niet worden verwijderd zolang het nog datasets bevat"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Organization was not found."
+msgstr "Domein is niet gevonden."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "User %s not authorized to add dataset to this organization"
+msgstr "Gebruiker %s mag geen datasets aan dit domein toevoegen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "User %s not authorized to create organizations"
+msgstr "Gebruiker %s mag geen domeinen aanmaken"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "User %s not authorized to delete organizations"
+msgstr "Gebruiker %s mag geen domeinen verwijderen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "User %s not authorized to delete organization %s"
+msgstr "Gebruiker %s mag domein %s niet verwijderen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "User %s not authorized to edit organization %s"
+msgstr "Gebruiker %s mag domein %s niet bewerken"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid ""
+"Purge deleted datasets, organizations or groups forever and irreversibly."
+msgstr ""
+"Verwijderde datasets, domeinen of groepen definitief en onherroepelijk "
+"opschonen."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Deleted organizations"
+msgstr "Verwijderde domeinen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid ""
+"<p><strong>Admin:</strong> Can edit group information, as well as manage "
+"organization members.</p> <p><strong>Member:</strong> Can add/remove "
+"datasets from groups</p>"
+msgstr ""
+"<p><strong>Admin:</strong> Kan groepsinformatie wijzigen en leden "
+"beheren.</p> <p><strong>Member:</strong> Kan datasets aan groepen toevoegen "
+"en eruit verwijderen.</p>"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Organization Form"
+msgstr "Domeinformulier"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "This organization has no datasets associated to it"
+msgstr "Dit domein heeft nog geen datasets"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Are you sure you want to delete organization - {name}?"
+msgstr "Weet je zeker dat je domein {name} wilt verwijderen?"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Edit Organization"
+msgstr "Domein bewerken"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Add Organization"
+msgstr "Domein toevoegen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Search organizations..."
+msgstr "Zoek domeinen..."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "There are currently no organizations for this site"
+msgstr "Er zijn nog geen domeinen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid ""
+"<p><strong>Admin:</strong> Can add/edit and delete datasets, as well as "
+"manage organization members.</p> <p><strong>Editor:</strong> Can add and "
+"edit datasets, but not manage organization members.</p> "
+"<p><strong>Member:</strong> Can view the organization's private datasets, "
+"but not add new datasets.</p>"
+msgstr ""
+"<p><strong>Admin:</strong> Kan datasets toevoegen, bewerken en verwijderen, "
+"en de leden van het domein beheren.</p> <p><strong>Editor:</strong> Kan "
+"datasets toevoegen en bewerken, maar niet de leden van het domein "
+"beheren.</p> <p><strong>Member:</strong> Kan de besloten datasets van het "
+"domein bekijken, maar geen datasets toevoegen.</p>"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Create an Organization"
+msgstr "Maak een domein aan"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Update Organization"
+msgstr "Domein bijwerken"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Create Organization"
+msgstr "Domein aanmaken"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Datasets in organization: {group}"
+msgstr "Datasets in domein: {group}"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "What are Organizations?"
+msgstr "Wat zijn domeinen?"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid ""
+"CKAN Organizations are used to create, manage and publish collections of "
+"datasets. Users can have different roles within an Organization, depending "
+"on their level of authorisation to create, edit and publish."
+msgstr ""
+"Domeinen zijn de afdelingen waarin we werken. Elk domein maakt, beheert en "
+"publiceert zijn eigen datasets en dataproducten. Gebruikers kunnen binnen "
+"een domein verschillende rollen hebben, afhankelijk van wat ze mogen "
+"toevoegen, bewerken en publiceren."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "There is no description for this organization"
+msgstr "Er is geen beschrijving voor dit domein"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "My Organization"
+msgstr "Mijn domein"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "A little information about my organization..."
+msgstr "Wat informatie over dit domein..."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid ""
+"Are you sure you want to delete this Organization? Note*: Deleting cannot be"
+" performed while public or private datasets belong to this organization."
+msgstr ""
+"Weet je zeker dat je dit domein wilt verwijderen? Let op: dat kan pas als er"
+" geen openbare of besloten datasets meer in het domein zitten."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Save Organization"
+msgstr "Domein opslaan"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Before you can create a dataset you need to create an organization."
+msgstr "Voordat je een dataset kunt toevoegen, moet je een domein aanmaken."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Create a new organization"
+msgstr "Maak een nieuw domein aan"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "There are no organizations to which you can assign this dataset."
+msgstr "Er zijn geen domeinen waaraan je deze dataset kunt toewijzen."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid ""
+"Ask a system administrator to create an organization before you can "
+"continue."
+msgstr ""
+"Vraag een systeembeheerder om een domein aan te maken voordat je verdergaat."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "No Organization"
+msgstr "Geen domein"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "No organizations found for \"{query}\""
+msgstr "Geen domeinen gevonden voor \"{query}\""
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "No organizations found"
+msgstr "Geen domeinen gevonden"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "My Organizations"
+msgstr "Mijn domeinen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "You are not a member of any organizations."
+msgstr "Je bent nog geen lid van een domein."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "User isn't a member of any organizations."
+msgstr "Deze gebruiker is geen lid van een domein."
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Are you sure you want to purge organizations?"
+msgstr "Weet je zeker dat je de domeinen definitief wilt verwijderen?"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "{number} organizations have been purged"
+msgstr "{number} domeinen zijn definitief verwijderd"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "There are no organizations to purge"
+msgstr "Er zijn geen domeinen om op te schonen"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "{actor} updated the organization {organization}"
+msgstr "{actor} heeft het domein {organization} bijgewerkt"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "{actor} deleted the organization {organization}"
+msgstr "{actor} heeft het domein {organization} verwijderd"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "{actor} created the organization {organization}"
+msgstr "{actor} heeft het domein {organization} aangemaakt"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid ""
+"Moved {pkg_link} from organization {old_org_link} to organization "
+"{new_org_link}"
+msgstr ""
+"{pkg_link} verplaatst van domein {old_org_link} naar domein {new_org_link}"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Removed {pkg_link} from organization {old_org_link}"
+msgstr "{pkg_link} verwijderd uit domein {old_org_link}"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "Added {pkg_link} to organization {new_org_link}"
+msgstr "{pkg_link} toegevoegd aan domein {new_org_link}"
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "{number} organization found for \"{query}\""
+msgid_plural "{number} organizations found for \"{query}\""
+msgstr[0] "{number} domein gevonden voor \"{query}\""
+msgstr[1] "{number} domeinen gevonden voor \"{query}\""
+
+#. Organisaties heten hier domeinen (core-tekst overschreven)
+msgid "{number} organization found"
+msgid_plural "{number} organizations found"
+msgstr[0] "{number} domein gevonden"
+msgstr[1] "{number} domeinen gevonden"
