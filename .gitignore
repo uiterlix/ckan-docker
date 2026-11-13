@@ -8,3 +8,10 @@ _solr/schema.xml
 _src/*
 local/*
 .env
+
+# third-party extensions are pinned in ckan/Dockerfile*; local clones (for reading
+# or patching) belong in local/, not in src/ (src/ is installed into the container)
+src/*.zip
+__pycache__/
+*.pyc
+*.egg-info/

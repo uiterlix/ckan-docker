@@ -1,0 +1,7 @@
+{% ckan_extends %}
+
+{# Site-wide look (colours as CSS variables in dprod/theme.css) #}
+{% block custom_styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ h.url_for_static('/dprod/theme.css') }}" />
+{% endblock %}

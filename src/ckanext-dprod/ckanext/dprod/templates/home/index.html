@@ -1,0 +1,108 @@
+{% ckan_extends %}
+
+{# Portal-style home page (structure after data.overheid.nl):
+   search with category picker → domains → recent items → info blocks #}
+
+{% block subtitle %}{{ _("Home") }}{% endblock %}
+
+{% block primary_content %}
+{%- set overview = h.dprod_domain_overview() -%}
+{%- set total = (overview.total_datasets + overview.total_products) if overview else 0 -%}
+<div role="main" class="dp-home">
+
+  <section class="dp-hero">
+    <div class="container">
+      <h1>{{ ungettext('Search {n} available dataset and data product', 'Search {n} available datasets and data products', total).format(n=h.localised_number(total)) }}</h1>
+      {% snippet 'dprod/snippets/search_bar.html', size='lg', id='dp-home-search' %}
+      <ul class="dp-hero-links">
+        <li><a href="{{ h.url_for('organization.index') }}">{{ _('Browse by domain') }}</a></li>
+        {% if h.check_access('package_create') %}
+          <li><a href="{{ h.url_for('dataset.new') }}">{{ _('Add a dataset') }}</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container dp-section">
+    <h2 class="dp-section-title">{{ _('Domains') }}</h2>
+    {% if not overview %}
+      <p class="text-muted">{{ _("The domain overview is temporarily unavailable.") }}</p>
+    {% elif not overview.domains %}
+      <div class="dp-empty">
+        <p>{{ _("No domains yet.") }}</p>
+        {% if h.check_access('organization_create') %}
+          <a class="btn btn-primary" href="{{ h.url_for('organization.new') }}">{{ _("Create the first domain") }}</a>
+        {% endif %}
+      </div>
+    {% else %}
+      <ul class="dp-tiles">
+        {% for d in overview.domains %}
+          <li class="dp-tile">
+            <a class="dp-tile-link" href="{{ h.url_for('organization.read', id=d.name) }}">
+              {% if d.image_url %}
+                <img class="dp-tile-logo" src="{{ d.image_url }}" alt="" loading="lazy" />
+              {% else %}
+                <span class="dp-tile-logo dp-tile-initial" aria-hidden="true">{{ d.title[:1] | upper }}</span>
+              {% endif %}
+              <span class="dp-tile-title">{{ d.title }}</span>
+            </a>
+            <span class="dp-tile-counts">
+              <a href="{{ h.url_for('data-product.search', organization=d.name) }}">{{ ungettext("{n} data product", "{n} data products", d.product_count).format(n=d.product_count) }}</a>
+              <a href="{{ h.url_for('dataset.search', organization=d.name) }}">{{ ungettext("{n} dataset", "{n} datasets", d.dataset_count).format(n=d.dataset_count) }}</a>
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  {%- set recent = h.dprod_recent_items(6) -%}
+  {% if recent %}
+    <section class="dp-section-alt">
+      <div class="container">
+        <div class="dp-section-head">
+          <h2 class="dp-section-title">{{ _('Recently updated') }}</h2>
+          <a href="{{ h.url_for('dprod.search') }}">{{ _('Show everything →') }}</a>
+        </div>
+        <ul class="dp-cards">
+          {% for pkg in recent %}
+            {% snippet 'dprod/snippets/result_item.html', pkg=pkg %}
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="container dp-section dp-info">
+    <div>
+      <h2>{{ _('About this catalogue') }}</h2>
+      <p>{{ g.site_description or _('This catalogue lists the datasets and data products of our domains: what data exists, who owns it and how it can be used.') }}</p>
+      <a href="{{ h.url_for('home.about') }}">{{ _('More about this catalogue') }}</a>
+    </div>
+    <div>
+      <h2>{{ _('For data users') }}</h2>
+      <ul>
+        <li><a href="{{ h.url_for('dataset.search') }}">{{ _('Find datasets') }}</a></li>
+        <li><a href="{{ h.url_for('data-product.search') }}">{{ _('Explore data products') }}</a></li>
+        <li><a href="{{ h.url_for('organization.index') }}">{{ _('Browse by domain') }}</a></li>
+        <li><a href="https://docs.ckan.org/en/{{ g.ckan_doc_version }}/api/">{{ _('Use the API') }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{{ _('For data owners') }}</h2>
+      <ul>
+        {% if not g.userobj %}
+          <li><a href="{{ h.url_for('user.login') }}">{{ _('Log in to publish data') }}</a></li>
+        {% endif %}
+        {% if h.check_access('package_create') %}
+          <li><a href="{{ h.url_for('dataset.new') }}">{{ _('Add a dataset') }}</a></li>
+        {% endif %}
+        {% if h.check_access('package_create', {'type': 'data-product'}) %}
+          <li><a href="{{ h.url_for('data-product.new') }}">{{ _('Add data product') }}</a></li>
+        {% endif %}
+        <li><a href="{{ h.url_for('organization.index') }}">{{ _('Manage your domain') }}</a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+{% endblock %}

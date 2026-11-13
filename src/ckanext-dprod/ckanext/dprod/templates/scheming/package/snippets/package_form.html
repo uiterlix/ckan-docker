@@ -1,0 +1,23 @@
+{% ckan_extends %}
+
+{# Data products hold no resources (the data lives in the linked datasets), so drop the
+   "Add data" stage and let the first save create the data product directly. #}
+
+{% block stages %}
+  {% if dataset_type == 'data-product' %}
+    {# This block renders before core's hidden _ckan_phase=dataset_new_1 input. Flask reads
+       the first value, so an empty one here makes CKAN do a plain create and redirect to the
+       data product page instead of to the "Add data" (new resource) page. #}
+    <input type="hidden" name="_ckan_phase" value="" />
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block save_button_text %}
+  {% if dataset_type == 'data-product' and form_style != 'edit' %}
+    {{ h.humanize_entity_type('package', dataset_type, 'create label') or _('Create') }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

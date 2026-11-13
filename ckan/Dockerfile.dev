@@ -31,7 +31,18 @@ FROM ckan/ckan-dev:2.11
 #RUN  pip3 install -e git+https://github.com/ckan/ckanext-dcat.git@v0.0.6#egg=ckanext-dcat && \
 #     pip3 install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/v0.0.6/requirements.txt
 
+### Pinned third-party extensions (versions tested with ckanext-dprod) ###
+# To upgrade: change the commit, rebuild, and re-test the data product and dataset forms.
+# ckanext-dcat v2.4.5 (+2 CI-only commits)
+ARG CKANEXT_DCAT_REF=55f5bcc5998ef1e579e8bc6fea72336bdbbd2bb8
+# ckanext-scheming master after release-3.1.0
+ARG CKANEXT_SCHEMING_REF=de22cc4ecf091ef50cd473be2b6baa767c7ff2d4
+RUN pip3 install "ckanext-dcat @ git+https://github.com/ckan/ckanext-dcat.git@${CKANEXT_DCAT_REF}" && \
+    pip3 install -r "https://raw.githubusercontent.com/ckan/ckanext-dcat/${CKANEXT_DCAT_REF}/requirements.txt" && \
+    pip3 install "ckanext-scheming @ git+https://github.com/ckan/ckanext-scheming.git@${CKANEXT_SCHEMING_REF}"
+
 # Clone the extension(s) your are writing for your own project in the `src` folder
+# (ckanext-dprod lives in ../src and is installed from there at container start)
 # to get them mounted in this image at runtime
 
 # Copy custom initialization scripts

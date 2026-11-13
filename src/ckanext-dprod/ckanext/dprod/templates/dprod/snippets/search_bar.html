@@ -1,0 +1,25 @@
+{#- Search with a category picker, like data.overheid.nl.
+    q        - current query (optional)
+    category - selected category value (default 'alles')
+    size     - 'lg' for the big home page variant
+    id       - unique id prefix when the bar appears twice on a page -#}
+{%- set id = id or 'dp-search' -%}
+{%- set category = category or 'alles' -%}
+<form class="dp-searchbar{% if size == 'lg' %} dp-searchbar-lg{% endif %}" method="get" action="{{ h.url_for('dprod.search') }}" role="search">
+  <div class="dp-searchbar-cat">
+    <label for="{{ id }}-cat">{{ _('Category') }}</label>
+    <select id="{{ id }}-cat" name="categorie" class="form-select">
+      {% for cat in h.dprod_search_categories() %}
+        <option value="{{ cat.value }}"{% if cat.value == category %} selected{% endif %}>{{ cat.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="dp-searchbar-q">
+    <label for="{{ id }}-q">{{ _('Search term') }}</label>
+    <div class="dp-searchbar-input">
+      <input id="{{ id }}-q" type="search" name="q" value="{{ q or '' }}" class="form-control"
+             placeholder="{{ _('For example: customers, energy, addresses') }}" autocomplete="off" />
+      <button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> {{ _('Search') }}</button>
+    </div>
+  </div>
+</form>

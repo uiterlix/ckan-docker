@@ -1,0 +1,7 @@
+{% ckan_extends %}
+
+{# Mark data products in mixed lists (e.g. a domain page) #}
+{% block heading_title %}
+  {% if package.type == 'data-product' %}<span class="dp-badge dp-badge-product">{{ _('Data product') }}</span>{% endif %}
+  {{ super() }}
+{% endblock %}

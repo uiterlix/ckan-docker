@@ -1,0 +1,364 @@
+# Dutch translations for ckanext-dprod.
+msgid ""
+msgstr ""
+"Project-Id-Version: ckanext-dprod 0.1.0\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add data product"
+msgstr "Dataproduct toevoegen"
+
+msgid "A little information about this data product..."
+msgstr "Een korte beschrijving van dit dataproduct..."
+
+msgid "All {n} data products →"
+msgstr "Alle {n} dataproducten →"
+
+msgid "Are you sure you want to delete this data product?"
+msgstr "Weet je zeker dat je dit dataproduct wilt verwijderen?"
+
+msgid "Create data product"
+msgstr "Dataproduct aanmaken"
+
+msgid "Create the first domain"
+msgstr "Maak het eerste domein aan"
+
+msgid "Data product form"
+msgstr "Dataproductformulier"
+
+msgid "Data products"
+msgstr "Dataproducten"
+
+msgid "Domains"
+msgstr "Domeinen"
+
+msgid "Each domain owns and publishes its own data products and datasets. Start from a domain, or search everything."
+msgstr "Elk domein beheert en publiceert zijn eigen dataproducten en datasets. Begin bij een domein, of doorzoek alles."
+
+msgid "Edit data product"
+msgstr "Dataproduct bewerken"
+
+msgid "Find data by domain"
+msgstr "Vind data per domein"
+
+msgid "My data product"
+msgstr "Mijn dataproduct"
+
+msgid "My data products"
+msgstr "Mijn dataproducten"
+
+msgid "No data product"
+msgstr "Geen dataproduct"
+
+msgid "No domains yet."
+msgstr "Er zijn nog geen domeinen."
+
+msgid "Only data product managers can create or change data products"
+msgstr "Alleen dataproductmanagers mogen dataproducten aanmaken of wijzigen"
+
+msgid "Save data product"
+msgstr "Dataproduct opslaan"
+
+msgid "Search data products..."
+msgstr "Zoek dataproducten..."
+
+msgid "Search datasets"
+msgstr "Zoek datasets"
+
+msgid "Search datasets…"
+msgstr "Zoek datasets…"
+
+msgid "The domain overview is temporarily unavailable."
+msgstr "Het domeinoverzicht is tijdelijk niet beschikbaar."
+
+msgid "There are currently no data products for this site"
+msgstr "Er zijn nog geen dataproducten"
+
+msgid "There is no description for this data product"
+msgstr "Er is geen beschrijving voor dit dataproduct"
+
+msgid "Update data product"
+msgstr "Dataproduct bijwerken"
+
+msgid "View data product"
+msgstr "Dataproduct bekijken"
+
+msgid "data product"
+msgid_plural "data products"
+msgstr[0] "dataproduct"
+msgstr[1] "dataproducten"
+
+msgid "dataset"
+msgid_plural "datasets"
+msgstr[0] "dataset"
+msgstr[1] "datasets"
+
+msgid "domain"
+msgid_plural "domains"
+msgstr[0] "domein"
+msgstr[1] "domeinen"
+
+# CKAN core builds these from the type name "data-product"
+msgid "Data-Product"
+msgstr "Dataproduct"
+
+msgid "Data-Products"
+msgstr "Dataproducten"
+
+msgid "{number} data-product found"
+msgid_plural "{number} data-products found"
+msgstr[0] "{number} dataproduct gevonden"
+msgstr[1] "{number} dataproducten gevonden"
+
+msgid "{number} data-product found for \"{query}\""
+msgid_plural "{number} data-products found for \"{query}\""
+msgstr[0] "{number} dataproduct gevonden voor \"{query}\""
+msgstr[1] "{number} dataproducten gevonden voor \"{query}\""
+
+msgid "No data-products found"
+msgstr "Geen dataproducten gevonden"
+
+msgid "No data-products found for \"{query}\""
+msgstr "Geen dataproducten gevonden voor \"{query}\""
+
+msgid "What are data products?"
+msgstr "Wat zijn dataproducten?"
+
+msgid "A data product bundles datasets for a specific purpose and audience. It describes who owns it, which datasets go in and come out, and how consumers can access it. The data itself stays in the datasets."
+msgstr "Een dataproduct bundelt datasets voor een bepaald doel en publiek. Het beschrijft wie de eigenaar is, welke datasets erin gaan en eruit komen, en hoe afnemers er toegang toe krijgen. De data zelf blijft in de datasets."
+
+# Portal layout: header, footer, home page and /zoeken
+msgid "Everything"
+msgstr "Alles"
+
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Search term"
+msgstr "Zoekterm"
+
+msgid "For example: customers, energy, addresses"
+msgstr "Bijvoorbeeld: klanten, energie, adressen"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Private"
+msgstr "Privé"
+
+msgid "Data product"
+msgstr "Dataproduct"
+
+msgid "Dataset"
+msgstr "Dataset"
+
+msgid "Search results for \"{query}\""
+msgstr "Zoekresultaten voor \"{query}\""
+
+msgid "Everything in the catalogue"
+msgstr "Alles in de catalogus"
+
+msgid "All {n} domains →"
+msgstr "Alle {n} domeinen →"
+
+msgid "Nothing found. Try other or fewer search terms, or browse by domain."
+msgstr "Niets gevonden. Probeer andere of minder zoektermen, of zoek per domein."
+
+msgid "Browse domains"
+msgstr "Bekijk domeinen"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "About"
+msgstr "Over"
+
+msgid "Search the catalogue"
+msgstr "Zoek in de catalogus"
+
+msgid "Main navigation"
+msgstr "Hoofdnavigatie"
+
+msgid "Toggle navigation"
+msgstr "Navigatie tonen of verbergen"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Explore"
+msgstr "Ontdekken"
+
+msgid "About this catalogue"
+msgstr "Over deze catalogus"
+
+msgid "About {0}"
+msgstr "Over {0}"
+
+msgid "API documentation"
+msgstr "API-documentatie"
+
+msgid "Built with CKAN"
+msgstr "Gebouwd met CKAN"
+
+msgid "Browse by domain"
+msgstr "Bekijk per domein"
+
+msgid "Add a dataset"
+msgstr "Dataset toevoegen"
+
+msgid "Recently updated"
+msgstr "Recent bijgewerkt"
+
+msgid "Show everything →"
+msgstr "Toon alles →"
+
+msgid "This catalogue lists the datasets and data products of our domains: what data exists, who owns it and how it can be used."
+msgstr "Deze catalogus toont de datasets en dataproducten van onze domeinen: welke data er is, wie de eigenaar is en hoe de data gebruikt kan worden."
+
+msgid "More about this catalogue"
+msgstr "Meer over deze catalogus"
+
+msgid "For data users"
+msgstr "Voor datagebruikers"
+
+msgid "Find datasets"
+msgstr "Datasets zoeken"
+
+msgid "Explore data products"
+msgstr "Dataproducten bekijken"
+
+msgid "Use the API"
+msgstr "De API gebruiken"
+
+msgid "For data owners"
+msgstr "Voor data-eigenaren"
+
+msgid "Log in to publish data"
+msgstr "Inloggen om data te publiceren"
+
+msgid "Manage your domain"
+msgstr "Domein beheren"
+
+msgid "Search {n} available dataset and data product"
+msgid_plural "Search {n} available datasets and data products"
+msgstr[0] "Zoek in {n} beschikbare dataset en dataproduct"
+msgstr[1] "Zoek in {n} beschikbare datasets en dataproducten"
+
+msgid "{n} data product"
+msgid_plural "{n} data products"
+msgstr[0] "{n} dataproduct"
+msgstr[1] "{n} dataproducten"
+
+msgid "{n} dataset"
+msgid_plural "{n} datasets"
+msgstr[0] "{n} dataset"
+msgstr[1] "{n} datasets"
+
+# DCAT-AP: CKAN "resources" are called distributions (overrides CKAN core Dutch)
+msgid "Add data"
+msgstr "Distributie toevoegen"
+
+msgid "Add data to the dataset"
+msgstr "Distributie toevoegen aan de dataset"
+
+msgid "Add New Resource"
+msgstr "Nieuwe distributie"
+
+msgid "Add new resource"
+msgstr "Nieuwe distributie"
+
+msgid "Add resource"
+msgstr "Distributie toevoegen"
+
+msgid "New resource"
+msgstr "Nieuwe distributie"
+
+msgid "A resource can be any file or link to a file containing useful data."
+msgstr "Een distributie is een vorm waarin de data beschikbaar is: een bestand, een download of een API."
+
+msgid "Are you sure you want to delete resource - {name}?"
+msgstr "Distributie {name} echt verwijderen?"
+
+msgid "Are you sure you want to delete this resource?"
+msgstr "Deze distributie echt verwijderen?"
+
+msgid "Data and Resources"
+msgstr "Distributies"
+
+msgid "Download resource"
+msgstr "Distributie downloaden"
+
+msgid "Edit resource"
+msgstr "Distributie bewerken"
+
+msgid "Go to resource"
+msgstr "Naar distributie"
+
+msgid "Reorder resources"
+msgstr "Distributies ordenen"
+
+msgid "Resources"
+msgstr "Distributies"
+
+msgid "Unnamed resource"
+msgstr "Naamloze distributie"
+
+msgid "Update Resource"
+msgstr "Distributie bijwerken"
+
+msgid "View resource"
+msgstr "Distributie bekijken"
+
+msgid "What's a resource?"
+msgstr "Wat is een distributie?"
+
+msgid "Next: Add Data"
+msgstr "Volgende: distributie toevoegen"
+
+msgid "This resource has no views"
+msgstr "Deze distributie heeft geen weergaven"
+
+msgid "There are no views created for this resource yet."
+msgstr "Er zijn nog geen weergaven voor deze distributie."
+
+msgid "No view has been created that is suitable for this resource"
+msgstr "Er is geen weergave die geschikt is voor deze distributie."
+
+msgid "{actor} added the resource {resource} to the dataset {dataset}"
+msgstr "{actor} heeft distributie {resource} toegevoegd aan dataset {dataset}"
+
+msgid "{actor} deleted the resource {resource} from the dataset {dataset}"
+msgstr "{actor} heeft distributie {resource} verwijderd uit dataset {dataset}"
+
+msgid "{actor} updated the resource {resource} in the dataset {dataset}"
+msgstr "{actor} heeft distributie {resource} in dataset {dataset} bijgewerkt"
+
+# DCAT-AP-NL validation
+msgid "Missing value: a contact point needs at least a name or an e-mail address"
+msgstr "Ontbrekende waarde: een contactpunt heeft minimaal een naam of e-mailadres nodig"
+
+# Domain (organization) page: mixed results
+msgid "Search this domain..."
+msgstr "Zoek in dit domein..."
+
+msgid "{number} result found"
+msgid_plural "{number} results found"
+msgstr[0] "{number} resultaat gevonden"
+msgstr[1] "{number} resultaten gevonden"
+
+msgid "{number} result found for \"{query}\""
+msgid_plural "{number} results found for \"{query}\""
+msgstr[0] "{number} resultaat gevonden voor \"{query}\""
+msgstr[1] "{number} resultaten gevonden voor \"{query}\""
+
+msgid "No results found"
+msgstr "Geen resultaten gevonden"
+
+msgid "No results found for \"{query}\""
+msgstr "Geen resultaten gevonden voor \"{query}\""
+
+msgid "Contents"
+msgstr "Inhoud"

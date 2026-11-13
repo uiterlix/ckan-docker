@@ -1,0 +1,27 @@
+{% ckan_extends %}
+
+{# Count datasets and data products separately instead of one "Datasets" number #}
+{% block nums %}
+  {%- set num_followers = h.follow_count('group', organization.id) -%}
+  {%- set counts = h.dprod_org_type_counts(organization.id) -%}
+  <div class="nums dp-nums">
+    <dl>
+      <dt>{{ _('Datasets') }}</dt>
+      <dd>{{ h.SI_number_span(counts.dataset if counts else organization.package_count) }}</dd>
+    </dl>
+    {% if counts %}
+      <dl>
+        <dt>{{ _('Data products') }}</dt>
+        <dd>{{ h.SI_number_span(counts['data-product']) }}</dd>
+      </dl>
+    {% endif %}
+    <dl>
+      <dt>{{ _('Members') }}</dt>
+      <dd>{{ h.member_count(organization.id) }}</dd>
+    </dl>
+    <dl>
+      <dt>{{ _('Followers') }}</dt>
+      <dd>{{ h.SI_number_span(num_followers) }}</dd>
+    </dl>
+  </div>
+{% endblock %}

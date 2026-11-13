@@ -1,0 +1,8 @@
+{% ckan_extends %}
+
+{# No "Data and Resources" section on data products #}
+{% block package_resources %}
+  {% if dataset_type != 'data-product' %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

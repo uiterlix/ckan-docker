@@ -1,0 +1,461 @@
+scheming_version: 2
+dataset_type: dataset
+about: DCAT-AP-NL 3.0 dataset (Geonovum), with Dutch labels
+about_url: https://docs.geostandaarden.nl/dcat/dcat-ap-nl30/
+
+# Based on ckanext-dcat's dcat_ap_full.yaml (v2.4.5): field names are unchanged so the
+# euro_dcat_ap_3 + euro_dcat_ap_scheming RDF profiles export them; dprod's own
+# dcat_ap_nl profile adds the NL specifics (see ckanext/dprod/dcat_profile.py).
+#
+# Requirement levels follow DCAT-AP-NL 3.0 (V = verplicht, A = aanbevolen, O = optioneel).
+# Mandatory properties not marked `required` here are filled in on export:
+#   dct:identifier -> CKAN dataset id/URI   dct:publisher -> the organization (domain)
+#   dct:creator    -> the publisher          distribution dct:license -> dataset licence
+# All mandatory fields are on form page 1: scheming saves a draft after page 1 and
+# enforces required fields on drafts too.
+# Value lists use the URIs the profile prescribes (EU Vocabularies NALs, Geonovum licences).
+
+
+after_validators: dprod_contact_required
+
+dataset_fields:
+
+# === Page 1: Basisgegevens (all mandatory fields) ======================
+
+- field_name: title
+  start_form_page:
+    title: {nl: Basisgegevens, en: Basic information}
+    description:
+      nl: De verplichte gegevens volgens DCAT-AP-NL. Hierna volgen nog drie optionele stappen.
+      en: The mandatory information according to DCAT-AP-NL. Three optional steps follow.
+  label: {nl: Titel, en: Title}
+  preset: title
+  required: true
+  help_text: {nl: Een beschrijvende titel voor de dataset (dct:title)., en: A descriptive title for the dataset (dct:title).}
+
+- field_name: name
+  label: URL
+  preset: dataset_slug
+  form_placeholder: {nl: bijv. mijn-dataset, en: eg. my-dataset}
+
+- field_name: notes
+  label: {nl: Beschrijving, en: Description}
+  required: true
+  form_snippet: markdown.html
+  help_text: {nl: Een beschrijving van de dataset in vrije tekst (dct:description)., en: A free-text account of the dataset (dct:description).}
+
+- field_name: owner_org
+  label: {nl: Domein (organisatie), en: Domain (organization)}
+  preset: dataset_organization
+  help_text:
+    nl: Het domein dat de dataset beheert. Wordt als uitgever gebruikt als er geen uitgever is ingevuld.
+    en: The domain that manages the dataset. Used as publisher when no publisher is given.
+
+- field_name: theme
+  label: {nl: Thema, en: Theme}
+  preset: multiple_select
+  required: true
+  select_size: 7
+  help_text:
+    nl: Eén of meer thema's uit de EU-themalijst (dcat:theme, verplicht).
+    en: One or more themes from the EU data theme list (dcat:theme, mandatory).
+  choices:
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/AGRI", label: {nl: "Landbouw, visserij, bosbouw en voeding", en: "Agriculture, fisheries, forestry and food"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/ECON", label: {nl: "Economie en financiën", en: "Economy and finance"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/EDUC", label: {nl: "Onderwijs, cultuur en sport", en: "Education, culture and sport"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/ENER", label: {nl: "Energie", en: "Energy"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/ENVI", label: {nl: "Milieu", en: "Environment"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/GOVE", label: {nl: "Regering en publieke sector", en: "Government and public sector"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/HEAL", label: {nl: "Gezondheid", en: "Health"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/INTR", label: {nl: "Internationale vraagstukken", en: "International issues"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/JUST", label: {nl: "Justitie, rechtsstelsel en openbare veiligheid", en: "Justice, legal system and public safety"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/REGI", label: {nl: "Regio's en steden", en: "Regions and cities"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/SOCI", label: {nl: "Bevolking en samenleving", en: "Population and society"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/TECH", label: {nl: "Wetenschap en technologie", en: "Science and technology"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/TRAN", label: {nl: "Vervoer", en: "Transport"}}
+  - {value: "http://publications.europa.eu/resource/authority/data-theme/OP_DATPRO", label: {nl: "Voorlopige gegevens", en: "Provisional data"}}
+
+- field_name: access_rights
+  label: {nl: Toegangsrechten, en: Access rights}
+  preset: select
+  form_include_blank_choice: true
+  required: true
+  help_text: {nl: Wie de dataset mag inzien (dct:accessRights, verplicht)., en: Who may access the dataset (dct:accessRights, mandatory).}
+  choices: &access_rights
+  - {value: "http://publications.europa.eu/resource/authority/access-right/PUBLIC", label: {nl: Openbaar, en: Public}}
+  - {value: "http://publications.europa.eu/resource/authority/access-right/RESTRICTED", label: {nl: Beperkt, en: Restricted}}
+  - {value: "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC", label: {nl: Niet openbaar, en: Non-public}}
+
+- field_name: license_id
+  label: {nl: Licentie, en: Licence}
+  form_snippet: license.html
+  help_text:
+    nl: Licentie uit de DCAT-AP-NL-lijst. Geldt voor alle distributies tenzij een distributie een eigen licentie heeft.
+    en: Licence from the DCAT-AP-NL list. Applies to all distributions unless a distribution has its own licence.
+
+- field_name: contact
+  label: {nl: Contactpunt, en: Contact point}
+  repeating_label: {nl: Contactpunt, en: Contact point}
+  repeating_once: true
+  required: true
+  repeating_subfields:
+    - field_name: name
+      label: {nl: Naam, en: Name}
+      required: true
+    - field_name: email
+      label: {nl: E-mail, en: Email}
+      display_snippet: email.html
+    - field_name: url
+      label: URL
+      display_snippet: link.html
+    - field_name: uri
+      label: URI
+    - field_name: identifier
+      label: {nl: Identificatie, en: Identifier}
+  help_text:
+    nl: Waar gebruikers terecht kunnen met vragen over de dataset (dcat:contactPoint, verplicht). Bij voorkeur een functioneel adres.
+    en: Where users can go with questions about the dataset (dcat:contactPoint, mandatory). Preferably a functional address.
+
+# === Page 2: Vindbaarheid en herkomst =====================================
+
+- field_name: tag_string
+  start_form_page:
+    title: {nl: Vindbaarheid en herkomst, en: Findability and origin}
+    description:
+      nl: Trefwoorden, taal, links en wie de dataset uitgeeft en maakt. Optioneel.
+      en: Keywords, language, links and who publishes and creates the dataset. Optional.
+  label: {nl: Trefwoorden, en: Keywords}
+  preset: tag_string_autocomplete
+  form_placeholder: {nl: "bijv. economie, zorg, overheid", en: "eg. economy, mental health, government"}
+  help_text: {nl: "Trefwoorden, gescheiden door komma's (dcat:keyword).", en: "Keywords, separated by commas (dcat:keyword)."}
+
+- field_name: language
+  label: {nl: Taal, en: Language}
+  preset: multiple_select
+  select_size: 5
+  help_text: {nl: Taal of talen van de dataset (dct:language)., en: Language(s) of the dataset (dct:language).}
+  choices: &languages
+  - {value: "http://publications.europa.eu/resource/authority/language/NLD", label: {nl: Nederlands, en: Dutch}}
+  - {value: "http://publications.europa.eu/resource/authority/language/ENG", label: {nl: Engels, en: English}}
+  - {value: "http://publications.europa.eu/resource/authority/language/FRY", label: {nl: Fries, en: Western Frisian}}
+  - {value: "http://publications.europa.eu/resource/authority/language/DEU", label: {nl: Duits, en: German}}
+  - {value: "http://publications.europa.eu/resource/authority/language/FRA", label: {nl: Frans, en: French}}
+
+- field_name: url
+  label: {nl: Landingspagina, en: Landing page}
+  form_placeholder: https://
+  display_snippet: link.html
+  help_text: {nl: Webpagina met meer informatie over de dataset (dcat:landingPage)., en: Web page with more information about the dataset (dcat:landingPage).}
+
+- field_name: documentation
+  label: {nl: Documentatie, en: Documentation}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text
+  help_text: {nl: "Links naar documentatie, zoals een handleiding of datamodel (foaf:page).", en: "Links to documentation, such as a manual or data model (foaf:page)."}
+
+- field_name: publisher
+  label: {nl: Uitgever, en: Publisher}
+  repeating_label: {nl: Uitgever, en: Publisher}
+  repeating_once: true
+  repeating_subfields: &agent
+    - field_name: name
+      label: {nl: Naam, en: Name}
+    - field_name: uri
+      label: URI
+      help_text: {nl: "Bij voorkeur een TOOI- of ROR-URI.", en: "Preferably a TOOI or ROR URI."}
+    - field_name: email
+      label: {nl: E-mail, en: Email}
+      display_snippet: email.html
+    - field_name: url
+      label: URL
+      display_snippet: link.html
+    - field_name: type
+      label: {nl: Type, en: Type}
+    - field_name: identifier
+      label: {nl: Identificatie, en: Identifier}
+  help_text:
+    nl: Organisatie die de dataset beschikbaar stelt (dct:publisher, verplicht). Leeg laten om het domein te gebruiken.
+    en: Organisation that makes the dataset available (dct:publisher, mandatory). Leave empty to use the domain.
+
+- field_name: creator
+  label: {nl: Maker, en: Creator}
+  repeating_label: {nl: Maker, en: Creator}
+  repeating_once: true
+  repeating_subfields: *agent
+  help_text:
+    nl: Organisatie die de dataset heeft gemaakt (dct:creator, verplicht). Leeg laten als dat de uitgever is.
+    en: Organisation that created the dataset (dct:creator, mandatory). Leave empty if it is the publisher.
+
+# === Page 3: Tijd en plaats ================================================
+
+- field_name: temporal_coverage
+  start_form_page:
+    title: {nl: Tijd en plaats, en: Time and place}
+    description:
+      nl: Over welke periode en welk gebied gaat de dataset, en hoe vaak wordt hij bijgewerkt? Optioneel.
+      en: Which period and area does the dataset cover, and how often is it updated? Optional.
+  label: {nl: Tijdsdekking, en: Temporal coverage}
+  repeating_label: {nl: Periode, en: Period}
+  repeating_subfields:
+    - field_name: start
+      label: {nl: Begin, en: Start}
+      preset: dcat_date
+    - field_name: end
+      label: {nl: Einde, en: End}
+      preset: dcat_date
+  help_text: {nl: De periode(n) waarover de dataset gaat (dct:temporal)., en: The period(s) the dataset covers (dct:temporal).}
+
+- field_name: spatial_coverage
+  label: {nl: Geografische dekking, en: Spatial coverage}
+  repeating_label: {nl: Gebied, en: Area}
+  repeating_subfields:
+    - field_name: text
+      label: {nl: Naam, en: Name}
+    - field_name: uri
+      label: URI
+      help_text:
+        nl: "Bij voorkeur uit de EU-plaatsen-/landenlijst, Geonames of CBS wijken en buurten."
+        en: "Preferably from the EU places/countries list, Geonames or CBS neighbourhoods."
+    - field_name: geom
+      label: {nl: Geometrie, en: Geometry}
+    - field_name: bbox
+      label: {nl: Omsluitende rechthoek, en: Bounding box}
+    - field_name: centroid
+      label: {nl: Middelpunt, en: Centroid}
+  help_text: {nl: Het gebied waarover de dataset gaat (dct:spatial)., en: The area the dataset covers (dct:spatial).}
+
+- field_name: frequency
+  label: {nl: Wijzigingsfrequentie, en: Frequency}
+  preset: select
+  form_include_blank_choice: true
+  help_text: {nl: Hoe vaak de dataset wordt bijgewerkt (dct:accrualPeriodicity)., en: How often the dataset is updated (dct:accrualPeriodicity).}
+  choices:
+  - {value: "http://publications.europa.eu/resource/authority/frequency/CONT", label: {nl: Continu, en: Continuous}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/HOURLY", label: {nl: Elk uur, en: Hourly}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/DAILY", label: {nl: Dagelijks, en: Daily}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/WEEKLY", label: {nl: Wekelijks, en: Weekly}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/BIWEEKLY", label: {nl: Tweewekelijks, en: Biweekly}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/MONTHLY", label: {nl: Maandelijks, en: Monthly}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/QUARTERLY", label: {nl: Per kwartaal, en: Quarterly}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/ANNUAL_2", label: {nl: Halfjaarlijks, en: Semiannual}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/ANNUAL", label: {nl: Jaarlijks, en: Annual}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/BIENNIAL", label: {nl: Tweejaarlijks, en: Biennial}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/IRREG", label: {nl: Onregelmatig, en: Irregular}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/NEVER", label: {nl: Nooit, en: Never}}
+  - {value: "http://publications.europa.eu/resource/authority/frequency/UNKNOWN", label: {nl: Onbekend, en: Unknown}}
+
+- field_name: issued
+  label: {nl: Uitgiftedatum, en: Release date}
+  preset: dcat_date
+  help_text: {nl: Wanneer de dataset voor het eerst is gepubliceerd (dct:issued)., en: When the dataset was first published (dct:issued).}
+
+- field_name: modified
+  label: {nl: Wijzigingsdatum, en: Modification date}
+  preset: dcat_date
+  help_text: {nl: "Laatste inhoudelijke wijziging (dct:modified). Leeg = datum van de laatste wijziging in deze catalogus.", en: "Last change to the content (dct:modified). Empty = last change in this catalogue."}
+
+- field_name: version
+  label: {nl: Versie, en: Version}
+  validators: ignore_missing unicode_safe package_version_validator
+
+- field_name: version_notes
+  label: {nl: Versienotities, en: Version notes}
+  validators: ignore_missing unicode_safe
+  form_snippet: markdown.html
+  display_snippet: markdown.html
+
+# === Page 4: Kwaliteit en relaties =========================================
+
+- field_name: identifier
+  start_form_page:
+    title: {nl: Kwaliteit en relaties, en: Quality and relations}
+    description:
+      nl: Identificatie, herkomst en verwijzingen naar standaarden en andere bronnen. Optioneel.
+      en: Identification, provenance and references to standards and other resources. Optional.
+  label: {nl: Identifier, en: Identifier}
+  form_placeholder: https://
+  help_text:
+    nl: "Persistente URI van de dataset zoals de eigenaar die uitgeeft (dct:identifier, verplicht). Leeg = de URI van deze catalogus."
+    en: "Persistent URI of the dataset as issued by its owner (dct:identifier, mandatory). Empty = this catalogue's URI."
+
+- field_name: alternate_identifier
+  label: {nl: Andere identifiers, en: Other identifiers}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text
+
+- field_name: conforms_to
+  label: {nl: Voldoet aan, en: Conforms to}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text
+  help_text: {nl: "Standaarden of specificaties waaraan de dataset voldoet (dct:conformsTo).", en: "Standards or specifications the dataset conforms to (dct:conformsTo)."}
+
+- field_name: provenance
+  label: {nl: Herkomst, en: Provenance}
+  form_snippet: markdown.html
+  display_snippet: markdown.html
+  help_text: {nl: "Hoe de data tot stand is gekomen (dct:provenance).", en: "How the data came about (dct:provenance)."}
+
+- field_name: applicable_legislation
+  label: {nl: Toepasselijke wetgeving, en: Applicable legislation}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text
+  help_text: {nl: "ELI-URI's van wetgeving die op de dataset van toepassing is.", en: "ELI URIs of legislation that applies to the dataset."}
+
+- field_name: is_referenced_by
+  label: {nl: Wordt genoemd in, en: Is referenced by}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text
+
+- field_name: has_version
+  label: {nl: Heeft versie, en: Has version}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text
+
+# Not in the form; generated when empty
+
+# Not in the form; generated when empty
+- field_name: uri
+  label: URI
+  form_snippet: null
+
+# === Distribution (CKAN resource) ==========================================
+
+resource_fields:
+
+- field_name: url
+  label: {nl: Toegangs-URL, en: Access URL}
+  preset: resource_url_upload
+  required: true
+  help_text:
+    nl: Waar de data te vinden of te downloaden is (dcat:accessURL, verplicht).
+    en: Where the data can be found or downloaded (dcat:accessURL, mandatory).
+
+- field_name: name
+  label: {nl: Titel, en: Title}
+  form_placeholder:
+  help_text: {nl: Een korte titel voor deze distributie., en: A short title for this distribution.}
+
+- field_name: description
+  label: {nl: Beschrijving, en: Description}
+  form_snippet: markdown.html
+
+- field_name: format
+  label: {nl: Bestandsformaat, en: File format}
+  preset: select
+  form_include_blank_choice: true
+  help_text: {nl: Bestandsformaat uit de EU-lijst (dct:format)., en: File format from the EU list (dct:format).}
+  choices:
+  - {value: CSV, label: CSV}
+  - {value: JSON, label: JSON}
+  - {value: GEOJSON, label: GeoJSON}
+  - {value: JSON_LD, label: JSON-LD}
+  - {value: XML, label: XML}
+  - {value: RDF_TURTLE, label: RDF Turtle}
+  - {value: XLSX, label: Excel (XLSX)}
+  - {value: ODS, label: OpenDocument (ODS)}
+  - {value: PARQUET, label: Parquet}
+  - {value: GPKG, label: GeoPackage}
+  - {value: SHP, label: Shapefile}
+  - {value: PDF, label: PDF}
+  - {value: HTML, label: HTML}
+  - {value: TXT, label: {nl: Tekst (TXT), en: Text (TXT)}}
+  - {value: ZIP, label: ZIP}
+
+- field_name: mimetype
+  label: {nl: Mediatype, en: Media type}
+  validators: if_empty_guess_format ignore_missing unicode_safe
+  form_placeholder: {nl: bijv. text/csv, en: eg. text/csv}
+  help_text: {nl: IANA-mediatype (dcat:mediaType)., en: IANA media type (dcat:mediaType).}
+
+- field_name: license
+  label: {nl: Licentie, en: Licence}
+  preset: select
+  form_include_blank_choice: true
+  choices_helper: dprod_license_choices
+  help_text:
+    nl: "Licentie van deze distributie (dct:license, verplicht). Leeg = de licentie van de dataset."
+    en: "Licence of this distribution (dct:license, mandatory). Empty = the dataset's licence."
+
+- field_name: access_services
+  label: {nl: Dataservice, en: Data service}
+  repeating_label: {nl: Dataservice, en: Data service}
+  repeating_subfields:
+    - field_name: title
+      label: {nl: Naam, en: Title}
+    - field_name: endpoint_url
+      label: {nl: Endpoint-URL, en: Endpoint URL}
+      preset: multiple_text
+    - field_name: endpoint_description
+      label: {nl: Endpointbeschrijving, en: Endpoint description}
+      help_text: {nl: "bijv. een OpenAPI-specificatie of GetCapabilities-URL", en: "e.g. an OpenAPI specification or GetCapabilities URL"}
+    - field_name: description
+      label: {nl: Beschrijving, en: Description}
+      form_snippet: markdown.html
+    - field_name: uri
+      label: URI
+  help_text:
+    nl: De API of webservice die deze distributie levert (dcat:accessService).
+    en: The API or web service that provides this distribution (dcat:accessService).
+
+- field_name: download_url
+  label: {nl: Download-URL, en: Download URL}
+  display_snippet: link.html
+  help_text: {nl: Directe link naar het bestand (dcat:downloadURL)., en: Direct link to the file (dcat:downloadURL).}
+
+- field_name: availability
+  label: {nl: Beschikbaarheid, en: Availability}
+  preset: select
+  form_include_blank_choice: true
+  help_text: {nl: Hoe lang de distributie beschikbaar blijft (dcatap:availability)., en: How long the distribution stays available (dcatap:availability).}
+  choices:
+  - {value: "http://publications.europa.eu/resource/authority/planned-availability/TEMPORARY", label: {nl: Tijdelijk, en: Temporary}}
+  - {value: "http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL", label: {nl: Experimenteel, en: Experimental}}
+  - {value: "http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE", label: {nl: Beschikbaar, en: Available}}
+  - {value: "http://publications.europa.eu/resource/authority/planned-availability/STABLE", label: {nl: Stabiel, en: Stable}}
+
+- field_name: status
+  label: {nl: Status, en: Status}
+  preset: select
+  form_include_blank_choice: true
+  choices:
+  - {value: "http://publications.europa.eu/resource/authority/distribution-status/DEVELOP", label: {nl: In ontwikkeling, en: Under development}}
+  - {value: "http://publications.europa.eu/resource/authority/distribution-status/COMPLETED", label: {nl: Voltooid, en: Completed}}
+  - {value: "http://publications.europa.eu/resource/authority/distribution-status/DEPRECATED", label: {nl: Verouderd, en: Deprecated}}
+  - {value: "http://publications.europa.eu/resource/authority/distribution-status/WITHDRAWN", label: {nl: Ingetrokken, en: Withdrawn}}
+
+- field_name: language
+  label: {nl: Taal, en: Language}
+  preset: multiple_select
+  select_size: 5
+  choices: *languages
+
+- field_name: conforms_to
+  label: {nl: Schema / voldoet aan, en: Linked schema / conforms to}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text
+  help_text: {nl: "Schema of standaard waaraan de data in deze distributie voldoet (dct:conformsTo).", en: "Schema or standard the data in this distribution conforms to (dct:conformsTo)."}
+
+- field_name: size
+  label: {nl: Bestandsgrootte (bytes), en: Byte size}
+  validators: ignore_missing int_validator
+  form_snippet: number.html
+  display_snippet: file_size.html
+
+- field_name: rights
+  label: {nl: Rechten, en: Rights}
+  form_snippet: markdown.html
+  display_snippet: markdown.html
+  help_text: {nl: "Rechten die niet in de licentie staan, bijv. bij een niet-open licentie (dct:rights).", en: "Rights not covered by the licence, e.g. with a non-open licence (dct:rights)."}
+
+- field_name: issued
+  label: {nl: Uitgiftedatum, en: Release date}
+  preset: dcat_date
+
+- field_name: modified
+  label: {nl: Wijzigingsdatum, en: Modification date}
+  preset: dcat_date
+
+- field_name: documentation
+  label: {nl: Documentatie, en: Documentation}
+  preset: multiple_text
+  validators: ignore_missing scheming_multiple_text

@@ -1,0 +1,52 @@
+{% ckan_extends %}
+
+{# Domain page: tabs per type (Alles / Datasets / Dataproducten) with correct counts.
+   CKAN's group view already turns ?dataset_type=... into a search filter. #}
+
+{%- set dp_active = request.args.get('dataset_type', '') -%}
+
+{% block page_primary_action %}
+  {{ super() }}
+  {% if h.check_access('package_create', {'type': 'data-product', 'owner_org': group_dict.id}) %}
+    <a class="btn btn-primary" href="{{ h.url_for('data-product.new', group=group_dict.id) }}">
+      <i class="fa fa-plus-square"></i> {{ _('Add data product') }}
+    </a>
+  {% endif %}
+{% endblock %}
+
+{% block groups_search_form %}
+  {%- set counts = h.dprod_org_type_counts(group_dict.id, q) -%}
+  {%- set tabs = [('', _('Everything'), counts.all if counts else none),
+                  ('dataset', _('Datasets'), counts.dataset if counts else none),
+                  ('data-product', _('Data products'), counts['data-product'] if counts else none)] -%}
+  <nav class="dp-tabs" aria-label="{{ _('Category') }}">
+    <ul>
+      {% for value, label, n in tabs %}
+        <li{% if value == dp_active %} class="active"{% endif %}>
+          <a href="{{ h.url_for('organization.read', id=group_dict.name, q=q or none, dataset_type=value or none) }}"{% if value == dp_active %} aria-current="page"{% endif %}>
+            {{ label }}{% if n is not none %} <span class="dp-count">{{ h.localised_number(n) }}</span>{% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {#- the type filter is shown by the tabs, not as a "None: data-product" filter pill -#}
+  {%- set fields_no_type = {} -%}
+  {%- for k, v in (fields_grouped or {}).items() if k != 'dataset_type' -%}{%- do fields_no_type.update({k: v}) -%}{%- endfor -%}
+  {%- set facets = {
+    'fields': fields_no_type,
+    'search': search_facets,
+    'titles': facet_titles,
+    'translated_fields': translated_fields,
+    'remove_field': remove_field }
+  -%}
+  {%- set sorting = [
+    (_('Relevance'), 'score desc, metadata_modified desc'),
+    (_('Name Ascending'), 'title_string asc'),
+    (_('Name Descending'), 'title_string desc'),
+    (_('Last Modified'), 'metadata_modified desc')]
+  -%}
+  {#- "type" drives the "N ... found" text: results / datasets / data products -#}
+  {%- set result_type = 'data-product' if dp_active == 'data-product' else ('dataset' if dp_active == 'dataset' else 'result') -%}
+  {% snippet 'snippets/search_form.html', form_id='organization-datasets-search-form', type=result_type, query=q, sorting=sorting, sorting_selected=sort_by_selected, count=page.item_count, facets=facets, placeholder=_('Search this domain...'), show_empty=request.args, fields=fields %}
+{% endblock %}

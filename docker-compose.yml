@@ -25,6 +25,8 @@ services:
     build:
       context: ckan/
       dockerfile: Dockerfile
+      additional_contexts:
+        extensions: ./src
       args:
         - TZ=${TZ}
     networks:
@@ -34,6 +36,8 @@ services:
       - redisnet
     env_file:
       - .env
+      # tracked, non-secret CKAN configuration; loaded last so it wins over .env
+      - ckan.env
     depends_on:
       db:
         condition: service_healthy

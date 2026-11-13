@@ -1,0 +1,49 @@
+{% extends "page.html" %}
+
+{# /zoeken - search everything: datasets, data products and domains #}
+
+{% block subtitle %}{{ _('Search') }}{% endblock %}
+
+{% block breadcrumb_content %}
+  <li class="active"><a href="{{ h.url_for('dprod.search') }}">{{ _('Search') }}</a></li>
+{% endblock %}
+
+{% block secondary %}{% endblock %}
+
+{% block primary %}
+<div class="col-12 dp-search-page">
+  <h1 class="dp-page-title">
+    {% if q %}{{ _('Search results for "{query}"').format(query=q) }}{% else %}{{ _('Everything in the catalogue') }}{% endif %}
+  </h1>
+  {% snippet 'dprod/snippets/search_bar.html', q=q, category='alles', id='dp-search-page' %}
+  {% snippet 'dprod/snippets/search_tabs.html', active='alles', q=q, counts=counts %}
+
+  {% if domains %}
+    <section class="dp-domain-hits">
+      <h2>{{ _('Domains') }}</h2>
+      <ul>
+        {% for d in domains %}
+          <li><a href="{{ h.url_for('organization.read', id=d.name) }}"><i class="fa fa-sitemap" aria-hidden="true"></i> {{ d.display_name or d.title or d.name }}</a></li>
+        {% endfor %}
+        {% if domain_count > domains | length %}
+          <li><a href="{{ h.url_for('organization.index', q=q) }}">{{ _('All {n} domains →').format(n=domain_count) }}</a></li>
+        {% endif %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if page.items %}
+    <ul class="dp-results">
+      {% for pkg in page.items %}
+        {% snippet 'dprod/snippets/result_item.html', pkg=pkg %}
+      {% endfor %}
+    </ul>
+    {{ page.pager(q=q) }}
+  {% elif not domains %}
+    <div class="dp-noresults">
+      <p>{{ _('Nothing found. Try other or fewer search terms, or browse by domain.') }}</p>
+      <a class="btn btn-outline-primary" href="{{ h.url_for('organization.index') }}">{{ _('Browse domains') }}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

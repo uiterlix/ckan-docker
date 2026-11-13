@@ -1,0 +1,27 @@
+{% ckan_extends %}
+
+{% block footer_content %}
+  <div class="dp-footer-grid">
+    <div>
+      <p class="dp-footer-title">{{ g.site_title }}</p>
+      {% if g.site_description %}<p>{{ g.site_description }}</p>{% endif %}
+    </div>
+    <div>
+      <p class="dp-footer-title">{{ _('Explore') }}</p>
+      <ul>
+        <li><a href="{{ h.url_for('dataset.search') }}">{{ _('Datasets') }}</a></li>
+        <li><a href="{{ h.url_for('data-product.search') }}">{{ _('Data products') }}</a></li>
+        <li><a href="{{ h.url_for('organization.index') }}">{{ _('Domains') }}</a></li>
+        <li><a href="{{ h.url_for('dprod.search') }}">{{ _('Search') }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="dp-footer-title">{{ _('About this catalogue') }}</p>
+      <ul>
+        <li><a href="{{ h.url_for('home.about') }}">{{ _('About {0}').format(g.site_title) }}</a></li>
+        <li><a href="https://docs.ckan.org/en/{{ g.ckan_doc_version }}/api/">{{ _('API documentation') }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="dp-footer-small">{{ _('Built with CKAN') }}</p>
+{% endblock %}

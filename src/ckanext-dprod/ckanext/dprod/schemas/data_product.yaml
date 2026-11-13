@@ -1,0 +1,169 @@
+scheming_version: 2
+dataset_type: data-product
+about: Data product following the DPROD (Data Product Ontology) standard
+about_url: https://www.omg.org/spec/DPROD/
+
+# Labels and help texts are given per language; scheming shows the one matching the
+# active CKAN language (the site currently runs in Dutch only).
+
+dataset_fields:
+
+# --- Identification -------------------------------------------------------
+
+- field_name: title
+  label: {nl: Titel, en: Title}
+  preset: title
+  form_placeholder: {nl: bijv. Klant 360, en: e.g. Customer 360}
+  required: true
+
+- field_name: name
+  label: URL
+  preset: dataset_slug
+  form_placeholder: {nl: bijv. klant-360, en: e.g. customer-360}
+
+- field_name: notes
+  label: {nl: Beschrijving, en: Description}
+  form_snippet: markdown.html
+  form_placeholder: {nl: "Wat biedt dit dataproduct?", en: "What does this data product offer?"}
+
+- field_name: purpose
+  label: {nl: Doel, en: Purpose}
+  form_snippet: markdown.html
+  required: true
+  help_text:
+    nl: Waarom dit dataproduct bestaat en welke behoefte van afnemers het invult (dprod:purpose).
+    en: Why this data product exists and which consumer need it serves (dprod:purpose).
+
+- field_name: tag_string
+  label: {nl: Trefwoorden, en: Keywords}
+  preset: tag_string_autocomplete
+
+# --- Ownership & governance ----------------------------------------------
+
+- field_name: owner_org
+  label: {nl: Organisatie, en: Organization}
+  preset: dataset_organization
+
+- field_name: data_product_owner
+  label: {nl: Eigenaar dataproduct, en: Data product owner}
+  form_placeholder:
+    nl: https://example.org/persoon/jan of een rolnaam
+    en: https://example.org/person/jane or a role name
+  help_text:
+    nl: Persoon of rol die verantwoordelijk is voor dit dataproduct (dprod:dataProductOwner). Bij voorkeur een URI.
+    en: Person or role accountable for this data product (dprod:dataProductOwner). A URI is preferred.
+
+- field_name: domain
+  label: {nl: Domein, en: Domain}
+  form_placeholder: https://example.org/domain/customer
+  help_text:
+    nl: Bedrijfsdomein waartoe dit dataproduct behoort (dprod:domain). Bij voorkeur een URI.
+    en: Business domain this data product belongs to (dprod:domain). A URI is preferred.
+
+- field_name: lifecycle_status
+  label: {nl: Levenscyclusfase, en: Lifecycle status}
+  preset: select
+  required: true
+  help_text:
+    nl: Ontwikkelfase van het dataproduct (dprod:lifecycleStatus).
+    en: Development stage of the data product (dprod:lifecycleStatus).
+  choices:
+  - value: ideation
+    label: {nl: Ideevorming, en: Ideation}
+  - value: design
+    label: {nl: Ontwerp, en: Design}
+  - value: build
+    label: {nl: Bouw, en: Build}
+  - value: deploy
+    label: {nl: Uitrol, en: Deploy}
+  - value: consume
+    label: {nl: In gebruik, en: Consume}
+  - value: retired
+    label: {nl: Uitgefaseerd, en: Retired}
+
+# --- Data in / data out --------------------------------------------------
+
+- field_name: input_datasets
+  label: {nl: Invoerdatasets, en: Input datasets}
+  preset: multiple_select
+  choices_helper: dprod_dataset_choices
+  select_size: 8
+  display_snippet: dataset_links.html
+  help_text:
+    nl: Brondatasets die dit dataproduct gebruikt (dprod:inputDataset).
+    en: Source datasets this data product consumes (dprod:inputDataset).
+
+- field_name: output_datasets
+  label: {nl: Uitvoerdatasets, en: Output datasets}
+  preset: multiple_select
+  choices_helper: dprod_dataset_choices
+  select_size: 8
+  display_snippet: dataset_links.html
+  help_text:
+    nl: Datasets die dit dataproduct aan afnemers beschikbaar stelt (dprod:outputDataset).
+    en: Datasets this data product exposes to consumers (dprod:outputDataset).
+
+# --- Ports (dcat:DataService) ---------------------------------------------
+
+- field_name: input_ports
+  label: {nl: Invoerpoorten, en: Input ports}
+  repeating_label: {nl: Invoerpoort, en: Input port}
+  help_text:
+    nl: Services waarmee het dataproduct zijn brondata ophaalt (dprod:inputPort).
+    en: Services through which the data product collects its source data (dprod:inputPort).
+  repeating_subfields:
+  - field_name: title
+    label: {nl: Naam, en: Name}
+  - field_name: endpoint_url
+    label: {nl: Endpoint-URL, en: Endpoint URL}
+    display_snippet: link.html
+  - field_name: protocol
+    label: Protocol
+    preset: select
+    choices: &protocols
+    - value: https
+      label: HTTPS / REST
+    - value: sparql
+      label: SPARQL
+    - value: graphql
+      label: GraphQL
+    - value: jdbc
+      label: JDBC / ODBC
+    - value: kafka
+      label: Kafka
+    - value: sftp
+      label: SFTP
+    - value: s3
+      label: {nl: S3 / objectopslag, en: S3 / object storage}
+    - value: other
+      label: {nl: Anders, en: Other}
+  - field_name: endpoint_description
+    label: {nl: URL endpointbeschrijving, en: Endpoint description URL}
+    display_snippet: link.html
+    help_text: {nl: bijv. een OpenAPI-specificatie, en: e.g. an OpenAPI specification}
+
+- field_name: output_ports
+  label: {nl: Uitvoerpoorten, en: Output ports}
+  repeating_label: {nl: Uitvoerpoort, en: Output port}
+  help_text:
+    nl: Services waarmee afnemers het dataproduct gebruiken (dprod:outputPort).
+    en: Services through which consumers access the data product (dprod:outputPort).
+  repeating_subfields:
+  - field_name: title
+    label: {nl: Naam, en: Name}
+  - field_name: endpoint_url
+    label: {nl: Endpoint-URL, en: Endpoint URL}
+    display_snippet: link.html
+  - field_name: protocol
+    label: Protocol
+    preset: select
+    choices: *protocols
+  - field_name: endpoint_description
+    label: {nl: URL endpointbeschrijving, en: Endpoint description URL}
+    display_snippet: link.html
+    help_text: {nl: bijv. een OpenAPI-specificatie, en: e.g. an OpenAPI specification}
+
+# A data product holds no data itself; its data lives in the input/output datasets.
+# Empty (not absent) because scheming's validator indexes resource_fields directly.
+# The "Add data" step is removed in templates/scheming/package/snippets/package_form.html.
+resource_fields: []

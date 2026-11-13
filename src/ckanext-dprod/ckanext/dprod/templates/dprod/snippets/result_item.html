@@ -1,0 +1,14 @@
+{#- One search result / "Actueel" item for a dataset or data product. -#}
+{%- set is_product = pkg.type == 'data-product' -%}
+{%- set url = h.url_for(pkg.type ~ '.read', id=pkg.name) -%}
+<li class="dp-result">
+  <div class="dp-result-meta">
+    <span class="dp-badge{% if is_product %} dp-badge-product{% endif %}">{{ _('Data product') if is_product else _('Dataset') }}</span>
+    {% if pkg.private %}<span class="dp-badge dp-badge-private"><i class="fa fa-lock" aria-hidden="true"></i> {{ _('Private') }}</span>{% endif %}
+    {% if pkg.organization %}<span class="dp-result-org">{{ pkg.organization.title or pkg.organization.name }}</span>{% endif %}
+    <span class="dp-result-date">{{ h.render_datetime(pkg.metadata_modified) }}</span>
+  </div>
+  <h3><a href="{{ url }}">{{ h.dataset_display_name(pkg) }}</a></h3>
+  {%- set text = pkg.notes or pkg.purpose -%}
+  {% if text %}<p>{{ h.markdown_extract(text, extract_length=200) }}</p>{% endif %}
+</li>

@@ -1,0 +1,16 @@
+{#- Renders a list of dataset ids as links to the datasets.
+    Datasets the current user can't see (deleted/private) are shown as plain text. -#}
+{%- set datasets = h.dprod_linked_datasets(data[field.field_name]) -%}
+{%- if datasets -%}
+  <ul class="list-unstyled mb-0">
+  {%- for d in datasets -%}
+    <li>
+      {%- if d.url -%}
+        <a href="{{ d.url }}">{{ d.title }}</a>
+      {%- else -%}
+        <span class="text-muted">{{ d.title }}</span>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+  </ul>
+{%- endif -%}

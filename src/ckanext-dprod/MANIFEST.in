@@ -1,0 +1,5 @@
+recursive-include ckanext/dprod/templates *.html
+recursive-include ckanext/dprod/public *
+recursive-include ckanext/dprod/schemas *.yaml
+recursive-include ckanext/dprod/i18n *.po *.mo
+recursive-include ckanext/dprod/licenses *.json

@@ -1,0 +1,15 @@
+{% ckan_extends %}
+
+{# Data product form: explain data products instead of "What are datasets?" #}
+{% block info_module %}
+  {% if dataset_type == 'data-product' %}
+    <section class="module module-narrow module-shallow">
+      <h2 class="module-heading"><i class="fa fa-info-circle"></i> {{ _('What are data products?') }}</h2>
+      <div class="module-content">
+        <p>{{ _('A data product bundles datasets for a specific purpose and audience. It describes who owns it, which datasets go in and come out, and how consumers can access it. The data itself stays in the datasets.') }}</p>
+      </div>
+    </section>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

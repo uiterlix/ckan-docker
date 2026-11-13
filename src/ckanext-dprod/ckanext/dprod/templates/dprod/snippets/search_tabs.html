@@ -1,0 +1,16 @@
+{#- Category tabs above search results.
+    active - category value of the current page
+    q      - current query, carried over to the other tabs
+    counts - optional dict of category value -> number -#}
+<nav class="dp-tabs" aria-label="{{ _('Category') }}">
+  <ul>
+    {% for cat in h.dprod_search_categories() %}
+      {%- set n = counts[cat.value] if counts and counts[cat.value] is not none else none -%}
+      <li{% if cat.value == active %} class="active"{% endif %}>
+        <a href="{{ h.url_for(cat.route, q=q) if q else h.url_for(cat.route) }}"{% if cat.value == active %} aria-current="page"{% endif %}>
+          {{ cat.label }}{% if n is not none %} <span class="dp-count">{{ h.localised_number(n) }}</span>{% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

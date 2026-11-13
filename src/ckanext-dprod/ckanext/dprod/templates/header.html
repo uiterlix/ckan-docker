@@ -1,0 +1,57 @@
+{% ckan_extends %}
+
+{# Portal-style header: account bar, white brand row with search, blue navigation bar.
+   Colours come from the CSS variables in public/dprod/theme.css. #}
+
+{% block header_site_navigation_tabs %}
+  {{ h.build_nav_main(
+    ('home.index', _('Home')),
+    ('dataset.search', _('Datasets'), ['dataset', 'resource']),
+    ('data-product.search', _('Data products'), ['data-product']),
+    ('organization.index', _('Domains'), ['organization']),
+    ('home.about', _('About')) ) }}
+{% endblock %}
+
+{% block header_wrapper %}
+  {{ self.header_account() }}
+  <header class="dp-header">
+    {% if g.debug and not g.debug_supress_header %}
+      <div class="debug">Blueprint : {{ g.blueprint }}<br />View : {{ g.view }}</div>
+    {% endif %}
+    <div class="container dp-brand-row">
+      {#- CKAN's default logo is white-on-transparent: invisible here, so show the title instead -#}
+      {%- set logo = g.site_logo if g.site_logo and 'ckan-logo' not in g.site_logo else none -%}
+      <a class="dp-brand" href="{{ h.url_for('home.index') }}">
+        {% if logo %}
+          <img src="{{ h.url_for_static_or_external(logo) }}" alt="{{ g.site_title }}" />
+        {% else %}
+          <span class="dp-brand-mark" aria-hidden="true"></span>
+          <span class="dp-brand-text">
+            <span class="dp-brand-title">{{ g.site_title }}</span>
+            {% if g.site_description %}<span class="dp-brand-sub">{{ g.site_description }}</span>{% endif %}
+          </span>
+        {% endif %}
+      </a>
+      {% if request.endpoint not in ('home.index', 'dprod.search') %}
+        <form class="dp-header-search" method="get" action="{{ h.url_for('dprod.search') }}" role="search">
+          <label class="visually-hidden" for="dp-header-q">{{ _('Search the catalogue') }}</label>
+          <input id="dp-header-q" type="search" name="q" class="form-control" placeholder="{{ _('Search the catalogue') }}" />
+          <button class="btn" type="submit" aria-label="{{ _('Search') }}"><i class="fa fa-search" aria-hidden="true"></i></button>
+        </form>
+      {% endif %}
+    </div>
+    <nav class="dp-nav navbar navbar-expand-md" aria-label="{{ _('Main navigation') }}">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dp-nav-collapse"
+                aria-controls="dp-nav-collapse" aria-expanded="false" aria-label="{{ _('Toggle navigation') }}">
+          <i class="fa fa-bars" aria-hidden="true"></i> {{ _('Menu') }}
+        </button>
+        <div class="collapse navbar-collapse" id="dp-nav-collapse">
+          <ul class="navbar-nav">
+            {{ self.header_site_navigation_tabs() }}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+{% endblock %}

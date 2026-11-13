@@ -1,0 +1,21 @@
+{% ckan_extends %}
+
+{# On the regular dataset search page, show an "Add Data product" button next to "Add Dataset".
+   The /data-product/ search page already gets its own add button from CKAN. #}
+{% block page_primary_action %}
+  {{ super() }}
+  {% if dataset_type == 'dataset' and h.check_access('package_create', {'type': 'data-product'}) %}
+    <div class="page_primary_action">
+      <a class="btn btn-primary" href="{{ h.url_for('data-product.new') }}">
+        <i class="fa fa-plus-square"></i> {{ _('Add data product') }}
+      </a>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{# Category tabs (Alles / Datasets / Dataproducten / Domeinen) above the search form #}
+{% block form %}
+  {% snippet 'dprod/snippets/search_tabs.html',
+    active=('dataproducten' if dataset_type == 'data-product' else 'datasets'), q=q %}
+  {{ super() }}
+{% endblock %}

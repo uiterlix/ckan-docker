@@ -1,0 +1,245 @@
+[
+ {
+  "id": "cc0",
+  "title": "CC0 1.0 (publiek domein)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/cc0",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "public_domain_mark",
+  "title": "Public Domain Mark 1.0",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/public_domain_mark",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": ""
+ },
+ {
+  "id": "naamsvermelding10",
+  "title": "Naamsvermelding 1.0 (CC BY 1.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding10",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_gelijkdelen10",
+  "title": "Naamsvermelding-GelijkDelen 1.0 (CC BY-SA 1.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen10",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_geen_afgeleide_werken10",
+  "title": "Naamsvermelding-GeenAfgeleideWerken 1.0 (CC BY-ND 1.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken10",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel10",
+  "title": "Naamsvermelding-NietCommercieel 1.0 (CC BY-NC 1.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel10",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_gelijk_delen10",
+  "title": "Naamsvermelding-NietCommercieel-GelijkDelen 1.0 (CC BY-SA-NC 1.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen10",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_geen_afgeleide_werken10",
+  "title": "Naamsvermelding-NietCommercieel-GeenAfgeleideWerken 1.0 (CC BY-NC-ND 1.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken10",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding20",
+  "title": "Naamsvermelding 2.0 (CC BY 2.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding20",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_gelijkdelen20",
+  "title": "Naamsvermelding-GelijkDelen 2.0 (CC BY-SA 2.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen20",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_geen_afgeleide_werken20",
+  "title": "Naamsvermelding-GeenAfgeleideWerken 2.0 (CC BY-ND 2.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken20",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel20",
+  "title": "Naamsvermelding-NietCommercieel 2.0 (CC BY-NC 2.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel20",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_gelijk_delen20",
+  "title": "Naamsvermelding-NietCommercieel-GelijkDelen 2.0 (CC BY-SA-NC 2.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen20",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_geen_afgeleide_werken20",
+  "title": "Naamsvermelding-NietCommercieel-GeenAfgeleideWerken 2.0 (CC BY-NC-ND 2.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken20",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding30",
+  "title": "Naamsvermelding 3.0 (CC BY 3.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding30",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_gelijkdelen30",
+  "title": "Naamsvermelding-GelijkDelen 3.0 (CC BY-SA 3.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen30",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_geen_afgeleide_werken30",
+  "title": "Naamsvermelding-GeenAfgeleideWerken 3.0 (CC BY-ND 3.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken30",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel30",
+  "title": "Naamsvermelding-NietCommercieel 3.0 (CC BY-NC 3.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel30",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_gelijk_delen30",
+  "title": "Naamsvermelding-NietCommercieel-GelijkDelen 3.0 (CC BY-SA-NC 3.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen30",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_geen_afgeleide_werken30",
+  "title": "Naamsvermelding-NietCommercieel-GeenAfgeleideWerken 3.0 (CC BY-NC-ND 3.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken30",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding40",
+  "title": "Naamsvermelding 4.0 (CC BY 4.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding40",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_gelijkdelen40",
+  "title": "Naamsvermelding-GelijkDelen 4.0 (CC BY-SA 4.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_gelijkdelen40",
+  "status": "active",
+  "od_conformance": "approved",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_geen_afgeleide_werken40",
+  "title": "Naamsvermelding-GeenAfgeleideWerken 4.0 (CC BY-ND 4.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_geen_afgeleide_werken40",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel40",
+  "title": "Naamsvermelding-NietCommercieel 4.0 (CC BY-NC 4.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel40",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_gelijk_delen40",
+  "title": "Naamsvermelding-NietCommercieel-GelijkDelen 4.0 (CC BY-SA-NC 4.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_gelijk_delen40",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "naamsvermelding_niet_commercieel_geen_afgeleide_werken40",
+  "title": "Naamsvermelding-NietCommercieel-GeenAfgeleideWerken 4.0 (CC BY-NC-ND 4.0)",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/naamsvermelding_niet_commercieel_geen_afgeleide_werken40",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": "Creative Commons"
+ },
+ {
+  "id": "niet_open",
+  "title": "Niet-Open",
+  "url": "https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/niet_open",
+  "status": "active",
+  "od_conformance": "not reviewed",
+  "osd_conformance": "not reviewed",
+  "family": ""
+ }
+]
