@@ -71,8 +71,32 @@ bin/compose down -v
 
 `docker-compose.yml` bouwt `ckan/Dockerfile`. Dat installeert de vaste versies van
 dcat en scheming, en kopieert `src/ckanext-dprod` het image in (via de build-context
-`extensions` in `docker-compose.yml`). Na een wijziging in de extensie: image opnieuw
-bouwen.
+`extensions` in `docker-compose.yml`). CKAN draait dan onder uWSGI (2 processen, geen
+debugmodus) en is merkbaar sneller dan de ontwikkelversie.
+
+CKAN luistert op poort `CKAN_PORT_HOST` (5000) voor een externe reverse proxy die
+HTTPS afhandelt (ckan.uiterlix.nl). De meegeleverde nginx op 8443 heeft een
+self-signed certificaat en is daarvoor niet nodig.
+
+Dev en productie gebruiken dezelfde volumes (database, Solr, bestanden), dus wisselen
+kan zonder dataverlies. Draai nooit beide tegelijk en gebruik nooit `down -v`.
+
+```
+# van dev naar productie
+bin/compose down
+docker compose -f docker-compose.yml build ckan
+docker compose -f docker-compose.yml up -d
+
+# na een wijziging in src/ckanext-dprod (templates, CSS, Python, vertalingen)
+docker compose -f docker-compose.yml build ckan && docker compose -f docker-compose.yml up -d ckan
+
+# terug naar dev (wijzigingen direct zichtbaar na een herstart)
+docker compose -f docker-compose.yml down
+bin/compose up -d
+```
+
+Het basisimage draait als gebruiker `ckan`; de `Dockerfile` installeert daarom als
+`root` en schakelt daarna terug.
 
 ## Veelvoorkomende wijzigingen
 
@@ -86,7 +110,7 @@ bouwen.
   `schemas/data_product.yaml`, met labels als `{nl: ..., en: ...}`.
 - **Instelling in `ckan.env` of `.env` gewijzigd:** `bin/compose up -d` (maakt de
   container opnieuw aan); een herstart alleen leest deze bestanden niet opnieuw in.
-- **Template, CSS of Python gewijzigd:** `bin/compose restart ckan-dev` is genoeg.
+- **Template, CSS of Python gewijzigd:** in dev is `bin/compose restart ckan-dev` genoeg; in productie het image opnieuw bouwen (zie Productie).
 - **dcat of scheming upgraden:** commit aanpassen in beide Dockerfiles, opnieuw bouwen,
   en de formulieren voor dataset en dataproduct opnieuw testen. `schemas/dataset.yaml`
   is gebaseerd op dcat's `dcat_ap_full.yaml`: vergelijk de veldnamen met de nieuwe versie.

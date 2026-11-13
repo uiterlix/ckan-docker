@@ -38,6 +38,10 @@ services:
       - .env
       # tracked, non-secret CKAN configuration; loaded last so it wins over .env
       - ckan.env
+    # Direct HTTP port for an external reverse proxy that terminates TLS
+    # (ckan.uiterlix.nl points here); the nginx service on 8443 is not used for that.
+    ports:
+      - "0.0.0.0:${CKAN_PORT_HOST}:5000"
     depends_on:
       db:
         condition: service_healthy

@@ -1,5 +1,9 @@
 FROM ckan/ckan-base:2.11
 
+# The base image runs as the unprivileged user "ckan"; installing packages needs root.
+# Switched back to "ckan" further down.
+USER root
+
 # Install any extensions needed by your CKAN instance
 # See Dockerfile.dev for more details and examples
 
