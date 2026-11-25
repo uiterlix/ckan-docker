@@ -110,6 +110,7 @@ dataset_fields:
       display_snippet: link.html
     - field_name: uri
       label: URI
+      display_snippet: dprod_uri.html
     - field_name: identifier
       label: {nl: Identificatie, en: Identifier}
   help_text:
@@ -149,8 +150,18 @@ dataset_fields:
 
 - field_name: documentation
   label: {nl: Documentatie, en: Documentation}
-  preset: multiple_text
-  validators: ignore_missing scheming_multiple_text
+  repeating_label: {nl: Document, en: Document}
+  repeating_subfields:
+    - field_name: uri
+      label: URL
+      required: true
+      form_placeholder: https://
+      validators: not_empty unicode_safe url_validator
+    - field_name: title
+      label: {nl: Label, en: Label}
+      form_placeholder: {nl: "bijv. Gebruikershandleiding", en: "e.g. User guide"}
+      help_text: {nl: "Tekst die als link wordt getoond. Leeg = de URL zelf.", en: "Text shown as the link. Empty = the URL itself."}
+  display_snippet: dprod_labeled_links.html
   help_text: {nl: "Links naar documentatie, zoals een handleiding of datamodel (foaf:page).", en: "Links to documentation, such as a manual or data model (foaf:page)."}
 
 - field_name: publisher
@@ -162,6 +173,7 @@ dataset_fields:
       label: {nl: Naam, en: Name}
     - field_name: uri
       label: URI
+      display_snippet: dprod_uri.html
       help_text: {nl: "Bij voorkeur een TOOI- of ROR-URI.", en: "Preferably a TOOI or ROR URI."}
     - field_name: email
       label: {nl: E-mail, en: Email}
@@ -213,6 +225,7 @@ dataset_fields:
       label: {nl: Naam, en: Name}
     - field_name: uri
       label: URI
+      display_snippet: dprod_uri.html
       help_text:
         nl: "Bij voorkeur uit de EU-plaatsen-/landenlijst, Geonames of CBS wijken en buurten."
         en: "Preferably from the EU places/countries list, Geonames or CBS neighbourhoods."
@@ -274,6 +287,7 @@ dataset_fields:
       en: Identification, provenance and references to standards and other resources. Optional.
   label: {nl: Identifier, en: Identifier}
   form_placeholder: https://
+  display_snippet: dprod_uri.html
   help_text:
     nl: "Persistente URI van de dataset zoals de eigenaar die uitgeeft (dct:identifier, verplicht). Leeg = de URI van deze catalogus."
     en: "Persistent URI of the dataset as issued by its owner (dct:identifier, mandatory). Empty = this catalogue's URI."
@@ -282,11 +296,22 @@ dataset_fields:
   label: {nl: Andere identifiers, en: Other identifiers}
   preset: multiple_text
   validators: ignore_missing scheming_multiple_text
+  display_snippet: dprod_multiple_links.html
 
 - field_name: conforms_to
   label: {nl: Voldoet aan, en: Conforms to}
-  preset: multiple_text
-  validators: ignore_missing scheming_multiple_text
+  repeating_label: {nl: Standaard, en: Standard}
+  repeating_subfields:
+    - field_name: uri
+      label: URL
+      required: true
+      form_placeholder: https://
+      validators: not_empty unicode_safe url_validator
+    - field_name: title
+      label: {nl: Label, en: Label}
+      form_placeholder: {nl: "bijv. DCAT-AP-NL 3.0", en: "e.g. DCAT-AP-NL 3.0"}
+      help_text: {nl: "Tekst die als link wordt getoond. Leeg = de URL zelf.", en: "Text shown as the link. Empty = the URL itself."}
+  display_snippet: dprod_labeled_links.html
   help_text: {nl: "Standaarden of specificaties waaraan de dataset voldoet (dct:conformsTo).", en: "Standards or specifications the dataset conforms to (dct:conformsTo)."}
 
 - field_name: provenance
@@ -299,17 +324,20 @@ dataset_fields:
   label: {nl: Toepasselijke wetgeving, en: Applicable legislation}
   preset: multiple_text
   validators: ignore_missing scheming_multiple_text
+  display_snippet: dprod_multiple_links.html
   help_text: {nl: "ELI-URI's van wetgeving die op de dataset van toepassing is.", en: "ELI URIs of legislation that applies to the dataset."}
 
 - field_name: is_referenced_by
   label: {nl: Wordt genoemd in, en: Is referenced by}
   preset: multiple_text
   validators: ignore_missing scheming_multiple_text
+  display_snippet: dprod_multiple_links.html
 
 - field_name: has_version
   label: {nl: Heeft versie, en: Has version}
   preset: multiple_text
   validators: ignore_missing scheming_multiple_text
+  display_snippet: dprod_multiple_links.html
 
 # Not in the form; generated when empty
 
@@ -385,14 +413,17 @@ resource_fields:
     - field_name: endpoint_url
       label: {nl: Endpoint-URL, en: Endpoint URL}
       preset: multiple_text
+      display_snippet: dprod_multiple_links.html
     - field_name: endpoint_description
       label: {nl: Endpointbeschrijving, en: Endpoint description}
+      display_snippet: dprod_uri.html
       help_text: {nl: "bijv. een OpenAPI-specificatie of GetCapabilities-URL", en: "e.g. an OpenAPI specification or GetCapabilities URL"}
     - field_name: description
       label: {nl: Beschrijving, en: Description}
       form_snippet: markdown.html
     - field_name: uri
       label: URI
+      display_snippet: dprod_uri.html
   help_text:
     nl: De API of webservice die deze distributie levert (dcat:accessService).
     en: The API or web service that provides this distribution (dcat:accessService).
@@ -433,6 +464,7 @@ resource_fields:
   label: {nl: Schema / voldoet aan, en: Linked schema / conforms to}
   preset: multiple_text
   validators: ignore_missing scheming_multiple_text
+  display_snippet: dprod_multiple_links.html
   help_text: {nl: "Schema of standaard waaraan de data in deze distributie voldoet (dct:conformsTo).", en: "Schema or standard the data in this distribution conforms to (dct:conformsTo)."}
 
 - field_name: size
@@ -459,3 +491,4 @@ resource_fields:
   label: {nl: Documentatie, en: Documentation}
   preset: multiple_text
   validators: ignore_missing scheming_multiple_text
+  display_snippet: dprod_multiple_links.html

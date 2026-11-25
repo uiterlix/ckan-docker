@@ -1,0 +1,10 @@
+{#- A single value that is often, but not always, a URL (identifier, URI):
+    a link when it starts with http(s)://, otherwise plain text. -#}
+{%- set value = data[field.field_name] -%}
+{%- if value -%}
+  {%- if value is string and value.startswith(('http://', 'https://')) -%}
+    <a href="{{ value }}" target="_blank" rel="noopener noreferrer">{{ value }}</a>
+  {%- else -%}
+    {{ value }}
+  {%- endif -%}
+{%- endif -%}

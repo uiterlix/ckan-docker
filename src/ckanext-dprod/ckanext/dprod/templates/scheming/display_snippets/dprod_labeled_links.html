@@ -1,0 +1,22 @@
+{#- List of {uri, title} items (dataset documentation / conforms_to) as links.
+    The label is the link text; without a label the URL itself is shown.
+    Plain strings (values saved before these fields had labels) also work.
+    Values that aren't http(s) URLs are shown as text. -#}
+{%- set items = data[field.field_name] -%}
+{%- if items -%}
+  <ul class="list-unstyled mb-0">
+  {%- for item in items -%}
+    {%- set uri = (item.uri if item is mapping else item) or '' -%}
+    {%- set label = (item.title if item is mapping else '') or uri -%}
+    {%- if uri or label -%}
+    <li>
+      {%- if uri.startswith(('http://', 'https://')) -%}
+        <a href="{{ uri }}" target="_blank" rel="noopener noreferrer"{% if label != uri %} title="{{ uri }}"{% endif %}>{{ label }}</a>
+      {%- else -%}
+        {{ label }}
+      {%- endif -%}
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+  </ul>
+{%- endif -%}

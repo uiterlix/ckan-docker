@@ -1,0 +1,16 @@
+{#- Like scheming's multiple_text.html, but http(s) values are clickable. -#}
+{%- set values = data[field.field_name] -%}
+{%- if values is string -%}{%- set values = [values] -%}{%- endif -%}
+{%- if values -%}
+  <ul class="list-unstyled mb-0">
+  {%- for value in values if value -%}
+    <li>
+      {%- if value is string and value.startswith(('http://', 'https://')) -%}
+        <a href="{{ value }}" target="_blank" rel="noopener noreferrer">{{ value }}</a>
+      {%- else -%}
+        {{ value }}
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+  </ul>
+{%- endif -%}
